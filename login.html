@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shwe93 - Premium Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background-color: #080808;
+            background-image: 
+                radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 60%),
+                radial-gradient(circle, #121212 0%, #050505 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            overflow: hidden;
+        }
+        
+        /* Premium 3D Glass Box */
+        .login-card {
+            background: linear-gradient(135deg, rgba(25, 25, 25, 0.95) 0%, rgba(12, 12, 12, 0.98) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            padding: 45px 35px;
+            border-radius: 24px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.8),
+                0 0 40px rgba(212, 175, 55, 0.1);
+            transform: perspective(1000px) rotateX(1deg);
+        }
+
+        /* Logo Area */
+        .logo-container {
+            width: 100%;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .logo-img {
+            max-width: 280px;
+            height: auto;
+            mix-blend-mode: screen; 
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.5)) contrast(1.3) brightness(1.1);
+        }
+
+        /* Inputs Style */
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            color: #d4af37;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+            text-align: center;
+            letter-spacing: 3px;
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 
+                inset 0 2px 5px rgba(0,0,0,0.5),
+                0 0 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* 3D Gold Button */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .btn-admin {
+            background: linear-gradient(to bottom, #ffe89e 0%, #d4af37 50%, #b39227 100%);
+            color: #000;
+            border: none;
+            box-shadow: 0 5px 0 #7c6218, 0 8px 15px rgba(0, 0, 0, 0.5);
+        }
+        .btn-admin:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #7c6218, 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+        .btn-admin:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7c6218, 0 4px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .divider {
+            color: #444;
+            margin: 20px 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* 3D Black & Gold Outline Button */
+        .btn-customer {
+            background: linear-gradient(135deg, #1e1e1e 0%, #0a0a0a 100%);
+            color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.8), 0 5px 10px rgba(0,0,0,0.5);
+        }
+        .btn-customer:hover {
+            border-color: #d4af37;
+            background: linear-gradient(135deg, #252525 0%, #111 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 rgba(0, 0, 0, 0.8), 0 8px 15px rgba(0, 0, 0, 0.6);
+        }
+        .btn-customer:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.8), 0 3px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            display: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo-container">
+            <img src="logo.png" alt="Shwe93 Restaurant & BBQ" class="logo-img">
+        </div>
+
+        <div class="input-group">
+            <label for="password">Admin Password</label>
+            <input type="password" id="password" placeholder="••••••••">
+            <div class="error-msg" id="error-txt">⚠️ Password မမှန်ကန်ပါ။ ပြန်ကြိုးစားကြည့်ပါ။</div>
+        </div>
+
+        <button class="btn btn-admin" onclick="checkLogin()">Admin Mode ဖြင့်ဝင်မည်</button>
+        
+        <div class="divider">Or</div>
+
+        <button class="btn btn-customer" onclick="goToCustomerView()">Customer View (ကြည့်ရုံသာ)</button>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const pass = document.getElementById('password').value;
+            const errorTxt = document.getElementById('error-txt');
+            
+            // Password မှန်လျှင် 'admin.html' သို့ လွှဲပေးမည်
+            if(pass === 'shwe93admin') {
+                errorTxt.style.display = 'none';
+                window.location.replace("./admin.html");
+            } else {
+                errorTxt.style.display = 'block';
+            }
+        }
+
+        function goToCustomerView() {
+            // Customer View ခလုတ်နှိပ်လျှင် 'index.html' သို့ တန်းသွားမည်
+            window.location.replace("./index.html");
+        }
+    </script>
+</body>
+</html>

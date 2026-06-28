@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shwe93 Restaurant & BBQ - Menu</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #0b0b0b; color: #f5f5f5; padding-bottom: 110px; }
+        header { background: linear-gradient(to bottom, #161616 0%, #0b0b0b 100%); padding: 20px 15px; text-align: center; border-bottom: 1px solid rgba(212, 175, 55, 0.2); }
+        .logo-box { display: flex; justify-content: center; align-items: center; margin-bottom: 5px; }
+        .logo-box img { max-width: 200px; height: auto; mix-blend-mode: screen; filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.5)); }
+        
+        /* Categories Tab Bar */
+        .category-container { position: sticky; top: 0; background: rgba(11, 11, 11, 0.95); backdrop-filter: blur(10px); padding: 15px 10px; display: flex; gap: 10px; overflow-x: auto; white-space: nowrap; z-index: 100; border-bottom: 1px solid rgba(212, 175, 55, 0.1); }
+        .category-container::-webkit-scrollbar { display: none; }
+        .cat-tab { padding: 10px 20px; background: #161616; border: 1px solid #2a2a2a; color: #aaa; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; }
+        .cat-tab.active { background: linear-gradient(45deg, #d4af37, #aa9144); color: #000; border-color: #d4af37; box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2); }
+        
+        /* Menu Display */
+        .menu-section { padding: 20px 15px; max-width: 800px; margin: 0 auto; }
+        .section-title { color: #d4af37; font-size: 1.3rem; margin-bottom: 15px; border-left: 4px solid #d4af37; padding-left: 10px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 15px; }
+        
+        /* Menu Cards */
+        .menu-card { background: linear-gradient(135deg, #181818 0%, #121212 100%); border: 1px solid #262626; border-radius: 18px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.4); display: flex; flex-direction: column; }
+        .dish-img-box { position: relative; width: 100%; padding-top: 75px; background-color: #202020; overflow: hidden; }
+        .dish-img-box img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .no-img-placeholder { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; color: #444; font-size: 0.8rem; text-transform: uppercase; }
+        .dish-info { padding: 12px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; }
+        .dish-name { font-size: 1rem; font-weight: 600; color: #fff; margin-bottom: 6px; line-height: 1.4; }
+        .dish-price { font-size: 1.1rem; font-weight: 700; color: #d4af37; margin-top: auto; }
+        
+        /* Shop Info Footer */
+        footer { position: fixed; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, #000 80%, rgba(22,22,22,0.9) 100%); border-top: 2px solid #d4af37; padding: 15px; text-align: center; z-index: 1000; }
+        .footer-title { color: #d4af37; font-size: 1.1rem; font-weight: bold; margin-bottom: 5px; }
+        .footer-detail { font-size: 0.85rem; color: #ccc; line-height: 1.5; }
+        .footer-detail span { color: #e5c158; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box"><img src="logo.png" alt="Shwe93 Logo"></div>
+    </header>
+
+    <div class="category-container" id="category-bar"></div>
+
+    <main class="menu-section">
+        <h2 class="section-title" id="section-hdr">အစားအစာများ (Menu List)</h2>
+        <div class="menu-grid" id="menu-display"></div>
+    </main>
+
+    <footer>
+        <div class="footer-title">ရွှေ93 (Shwe93) Restaurant & BBQ</div>
+        <div class="footer-detail">
+            📞 <span>ဖုန်း:</span> 09942175645 / 09408951954 <br>
+            📍 <span>လိပ်စာ:</span> အမှတ်(၅)ရပ်ကွက်၊ ပြည်ထောင်စုလမ်းမကြီးဘေး၊ ဟဲဟိုးမြို့။
+        </div>
+    </footer>
+
+    <script>
+        // Load Data from Shared LocalStorage
+        const categories = JSON.parse(localStorage.getItem('categories')) || ["လူကြိုက်များသောပွဲများ", "BBQ & အကင်များ", "အအေးနှင့် ဖျော်ရည်"];
+        const dishes = JSON.parse(localStorage.getItem('dishes')) || [];
+
+        // 1. Render Categories Bars Dynamically
+        function loadCategories() {
+            const catBar = document.getElementById('category-bar');
+            catBar.innerHTML = `<div class="cat-tab active" onclick="filterMenu('all', this)">အားလုံး (All)</div>`;
+            
+            categories.forEach(cat => {
+                catBar.innerHTML += `<div class="cat-tab" onclick="filterMenu('${cat}', this)">${cat}</div>`;
+            });
+        }
+
+        // 2. Render Menu Dishes Dynamically
+        function loadDishes() {
+            const menuDisplay = document.getElementById('menu-display');
+            menuDisplay.innerHTML = "";
+
+            if(dishes.length === 0) {
+                menuDisplay.innerHTML = `<div style="grid-column: 1/-1; text-align:center; color:#555; padding: 40px 0;">ဟင်းပွဲများ မရှိသေးပါ။ Admin ဘက်မှ အရင်ထည့်သွင်းပေးပါ။</div>`;
+                return;
+            }
+
+            dishes.forEach(dish => {
+                const imgSection = dish.image 
+                    ? `<img src="${dish.image}" alt="${dish.name}">` 
+                    : `<div class="no-img-placeholder">Shwe93 BBQ</div>`;
+
+                menuDisplay.innerHTML += `
+                    <div class="menu-card" data-category="${dish.category}">
+                        <div class="dish-img-box">${imgSection}</div>
+                        <div class="dish-info">
+                            <div class="dish-name">${dish.name}</div>
+                            <div class="dish-price">${dish.price} Ks</div>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        // 3. Filtering Menu Logic
+        function filterMenu(category, element) {
+            document.querySelectorAll('.cat-tab').forEach(tab => tab.classList.remove('active'));
+            element.classList.add('active');
+            
+            document.getElementById('section-hdr').innerText = category === 'all' ? "အစားအစာများ (Menu List)" : category;
+
+            document.querySelectorAll('.menu-card').forEach(card => {
+                if(category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Init Actions
+        loadCategories();
+        loadDishes();
+    </script>
+</body>
+</html>
